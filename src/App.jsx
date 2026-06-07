@@ -1,93 +1,132 @@
+import { useState } from "react";
 import {
-  FaGithub, FaLinkedin, FaEnvelope, FaFileDownload
+  FaGithub,
+  FaLinkedin,
+  FaEnvelope,
+  FaFileDownload,
+  FaBars,
+  FaTimes
 } from "react-icons/fa";
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div>
-      <nav className="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-lg border-b border-orange-100 shadow-sm">
+     <nav className="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-lg border-b border-orange-100 shadow-sm">
 
-        <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+  <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
 
-          {/* Logo / Branding */}
-          <a href="#hero" className="group">
-            <h1 className="text-xl font-bold text-[#4b1f3a] group-hover:text-[#d97757] transition">
-              Vittal Reddy
-            </h1>
+    <a href="#hero">
+      <h1 className="text-xl font-bold text-[#4b1f3a]">
+        Vittal Reddy
+      </h1>
+    </a>
 
-            {/* <p className="text-xs text-gray-500 tracking-wide">
-        Java Backend Developer
-      </p> */}
-          </a>
+    {/* Desktop Menu */}
+    <ul className="hidden md:flex items-center gap-10 text-sm font-medium text-gray-700">
 
-          {/* Navigation */}
-          <ul className="hidden md:flex items-center gap-10 text-sm font-medium text-gray-700">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
 
-            <li>
-              <a href="#about" className="relative group">
-                About
-                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[#d97757] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            </li>
+    </ul>
 
-            <li>
-              <a href="#experience" className="relative group">
-                Experience
-                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[#d97757] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            </li>
+    <div className="flex items-center gap-4">
 
-            <li>
-              <a href="#projects" className="relative group">
-                Projects
-                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[#d97757] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            </li>
+      <a
+        href="/resume/Vittal_Reddy_Java_Backend_Developer_Resume.pdf"
+        target="_blank"
+        rel="noreferrer"
+        className="
+          hidden md:block
+          bg-[#4b1f3a]
+          text-white
+          px-6
+          py-3
+          rounded-full
+          text-sm
+        "
+      >
+        Resume
+      </a>
 
-            <li>
-              <a href="#skills" className="relative group">
-                Skills
-                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[#d97757] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            </li>
+      {/* Mobile Menu Button */}
+      <button
+        className="md:hidden text-[#4b1f3a]"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+      </button>
 
-            <li>
-              <a href="#contact" className="relative group">
-                Contact
-                <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[#d97757] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            </li>
+    </div>
 
-          </ul>
+  </div>
 
-          {/* Resume Button */}
-          <a
-            href="/resume/Vittal_Reddy_Java_Backend_Developer_Resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="
-        bg-[#4b1f3a]
-        text-white
-        px-6
-        py-3
-        rounded-full
-        text-sm
-        font-medium
-        shadow-lg
-        hover:bg-[#6d2d4f]
-        hover:scale-105
-        transition-all
-        duration-300
-      "
-          >
-            Resume
-          </a>
+  {/* Mobile Menu */}
+  {menuOpen && (
+    <div className="md:hidden bg-white border-t border-orange-100">
 
-        </div>
+      <div className="flex flex-col py-4">
 
-      </nav>
+        <a
+          href="#about"
+          className="px-6 py-3"
+          onClick={() => setMenuOpen(false)}
+        >
+          About
+        </a>
+
+        <a
+          href="#experience"
+          className="px-6 py-3"
+          onClick={() => setMenuOpen(false)}
+        >
+          Experience
+        </a>
+
+        <a
+          href="#projects"
+          className="px-6 py-3"
+          onClick={() => setMenuOpen(false)}
+        >
+          Projects
+        </a>
+
+        <a
+          href="#skills"
+          className="px-6 py-3"
+          onClick={() => setMenuOpen(false)}
+        >
+          Skills
+        </a>
+
+        <a
+          href="#contact"
+          className="px-6 py-3"
+          onClick={() => setMenuOpen(false)}
+        >
+          Contact
+        </a>
+
+        <a
+          href="/resume/Vittal_Reddy_Java_Backend_Developer_Resume.pdf"
+          target="_blank"
+          rel="noreferrer"
+          className="px-6 py-3 text-orange-500"
+        >
+          Resume
+        </a>
+
+      </div>
+
+    </div>
+  )}
+
+</nav>
       <section
         id="hero"
-        className="min-h-screen bg-gradient-to-br from-[#4b1f3a] via-[#6d2d4f] to-[#d97757] flex items-center px-6 pt-10 text-white"
+        className="min-h-screen bg-gradient-to-br from-[#4b1f3a] via-[#6d2d4f] to-[#d97757] flex items-center px-6 pt-28 md:pt-0 text-white pb-10"
       >
         <div className="max-w-7xl mx-auto w-full">
 
@@ -106,14 +145,48 @@ function App() {
               </h1>
 
               <h2 className="mt-6 text-2xl md:text-4xl font-semibold text-orange-100">
-                Java Backend Developer
+                Java Backend Engineer
               </h2>
-
+{/* 
               <p className="mt-8 text-lg md:text-xl leading-9 text-gray-200 max-w-2xl">
-                Building enterprise-grade backend systems for government-scale
-                applications using Java, Spring Boot, Microservices, Kafka,
-                AWS and SQL Server.
-              </p>
+                Building scalable microservices, secure REST APIs, and event-driven
+                systems using Java, Spring Boot, Kafka, AWS, and SQL Server.
+                Experienced in end-to-end feature ownership, code reviews,
+                mentoring, deployment coordination, and production support.
+              </p> */}
+              {/* <p className="uppercase tracking-[8px] text-orange-200 text-sm">
+  Java Backend Engineer
+</p>
+
+<h1 className="mt-4 text-5xl md:text-7xl font-black leading-tight">
+  Vittal <span className="text-orange-300">Reddy</span>
+</h1> */}
+
+<p className="mt-8 text-lg md:text-xl leading-9 text-gray-200 max-w-2xl">
+  4+ years of experience building scalable backend systems using
+  Java, Spring Boot, Microservices, Kafka, AWS and SQL Server.
+
+  Specialized in end-to-end feature ownership, code reviews,
+  mentoring, deployment support and production issue resolution.
+</p>
+<div className="flex flex-wrap gap-3 mt-8">
+
+  {[
+    "4+ Years Experience",
+    "20K+ Employees Supported",
+    "Microservices",
+    "Kafka",
+    "Production Support"
+  ].map(item => (
+    <span
+      key={item}
+      className="px-4 py-2 bg-white/10 rounded-full text-sm border border-white/10"
+    >
+      {item}
+    </span>
+  ))}
+
+</div>
 
               {/* CTA Buttons */}
               <div className="flex flex-wrap gap-4 mt-10">
@@ -181,11 +254,11 @@ function App() {
 
                   <div>
                     <h4 className="text-3xl font-bold text-orange-300">
-                      3
+                      20K+
                     </h4>
 
                     <p className="text-sm text-gray-300 mt-1">
-                      Enterprise Projects
+                      Users Supported
                     </p>
                   </div>
 
@@ -252,20 +325,21 @@ function App() {
             <div>
 
               <p className="text-lg leading-9 text-gray-700">
-                I enjoy solving complex backend challenges and building
-                reliable systems that scale efficiently.
+                Over the last 4+ years, I've been building backend systems for
+                large-scale government platforms using Java, Spring Boot,
+                Microservices, Kafka, and SQL Server.
               </p>
 
               <p className="text-lg leading-9 text-gray-700 mt-6">
-                Over the past 4+ years, I've contributed to enterprise and
-                government-scale applications, working across REST APIs,
-                microservices, event-driven architectures and cloud deployments.
+                My work goes beyond development—I take ownership of backend modules
+                from requirement analysis and technical design to implementation,
+                code reviews, deployment support, and production issue resolution.
               </p>
 
               <p className="text-lg leading-9 text-gray-700 mt-6">
-                My focus is not just writing code, but designing maintainable,
-                secure and high-performance solutions that create real business
-                impact.
+                I enjoy designing scalable APIs, optimizing application performance,
+                mentoring junior developers, and building reliable systems that
+                support critical business operations for thousands of users.
               </p>
 
               {/* Stats */}
@@ -297,7 +371,7 @@ function App() {
                   </h3>
 
                   <p className="text-gray-600 text-sm mt-2">
-                    Performance Gain
+                    Performance Improvement
                   </p>
                 </div>
 
@@ -370,6 +444,27 @@ function App() {
                   using AWS, Docker and CI/CD pipelines.
                 </p>
               </div>
+              <div
+                className="
+bg-white
+rounded-2xl
+p-8
+border border-orange-100
+hover:-translate-y-1
+hover:shadow-xl
+transition-all duration-300
+"
+              >
+                <h3 className="text-2xl font-semibold text-[#4b1f3a]">
+                  Engineering Leadership
+                </h3>
+
+                <p className="text-gray-600 mt-4 leading-7">
+                  Conducting code reviews, mentoring junior developers,
+                  participating in design discussions, release planning,
+                  and Agile delivery processes.
+                </p>
+              </div>
 
             </div>
 
@@ -383,7 +478,7 @@ function App() {
       >
         <div className="max-w-6xl mx-auto">
 
-          
+
           {/* Section Header */}
           <p className="uppercase tracking-[6px] text-orange-400 text-sm">
             Experience
@@ -444,35 +539,35 @@ function App() {
               <div className="grid md:grid-cols-2 gap-4 text-gray-700">
 
                 <div>
-                  ✓ Developed scalable REST APIs using Spring Boot
+                  ✓ Owned backend modules from requirements to production
                 </div>
 
                 <div>
-                  ✓ Built microservices for enterprise applications
+                  ✓ Conducted code reviews and mentored junior developers
                 </div>
 
                 <div>
-                  ✓ Implemented Kafka-based event processing
+                  ✓ Implemented Kafka-based event-driven communication
                 </div>
 
                 <div>
-                  ✓ Optimized SQL queries improving performance
+                  ✓ Optimized SQL queries improving API performance by 20%
                 </div>
 
                 <div>
-                  ✓ Developed secure RBAC authorization modules
+                  ✓ Supported deployments using Jenkins, Docker, and AWS
                 </div>
 
                 <div>
-                  ✓ Contributed to AWS deployments and cloud solutions
+                  ✓ Investigated and resolved production issues through RCA
                 </div>
 
                 <div>
-                  ✓ Troubleshot production issues and root cause analysis
+                  ✓ Participated in technical design and estimation discussions
                 </div>
 
                 <div>
-                  ✓ Collaborated across teams in Agile development
+                  ✓ Delivered secure REST APIs with JWT and RBAC
                 </div>
 
               </div>
@@ -532,7 +627,7 @@ function App() {
       >
         <div className="max-w-7xl mx-auto">
 
-          
+
           {/* Heading */}
           <p className="uppercase tracking-[6px] text-orange-400 text-sm">
             Selected Work
@@ -577,10 +672,11 @@ function App() {
             </p>
 
             <p className="text-gray-600 mt-6 text-lg leading-8 max-w-4xl">
-              Enterprise payroll platform built using microservices architecture
-              for employee management, salary processing and reporting.
-              Designed scalable backend services, event-driven workflows and
-              secure access control mechanisms.
+              Microservices-based payroll platform supporting salary processing,
+              approval workflows, reporting, and payroll verification for
+              20,000+ employees across Telangana Government institutions.
+              Designed secure REST APIs, event-driven communication using Kafka,
+              and scalable backend services supporting critical payroll operations.
             </p>
 
             {/* Metrics */}
@@ -588,21 +684,11 @@ function App() {
 
               <div>
                 <h4 className="text-3xl font-bold text-[#d97757]">
-                  Kafka
+                  20K+
                 </h4>
 
                 <p className="text-gray-600 mt-2">
-                  Event-Driven Communication
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-3xl font-bold text-[#d97757]">
-                  AWS
-                </h4>
-
-                <p className="text-gray-600 mt-2">
-                  Cloud Deployment
+                  Employees Supported
                 </p>
               </div>
 
@@ -612,7 +698,17 @@ function App() {
                 </h4>
 
                 <p className="text-gray-600 mt-2">
-                  Query Optimization
+                  API Performance Improvement
+                </p>
+              </div>
+
+              <div>
+                <h4 className="text-3xl font-bold text-[#d97757]">
+                  Kafka
+                </h4>
+
+                <p className="text-gray-600 mt-2">
+                  Event-Driven Architecture
                 </p>
               </div>
 
@@ -623,10 +719,16 @@ function App() {
 
               {[
                 "Spring Boot",
+                "Spring Data JPA",
+                "JWT",
+                "RBAC",
                 "Microservices",
                 "Kafka",
                 "AWS",
                 "Docker",
+                "Jenkins",
+                "CI/CD",
+                "Git",
                 "SQL Server"
               ].map((tech) => (
                 <span
@@ -868,7 +970,7 @@ function App() {
 
         </div>
       </section> */}
-      
+
 
       <section
         id="skills"
@@ -1007,6 +1109,36 @@ function App() {
               </div>
 
             </div>
+            <div className="bg-white rounded-3xl p-8 border border-orange-100 hover:shadow-xl transition-all">
+
+  <h3 className="text-2xl font-bold text-[#4b1f3a]">
+    Engineering Practices
+  </h3>
+
+  <p className="text-gray-600 mt-3">
+    Delivering high-quality software through collaboration,
+    reviews, mentoring, and production ownership.
+  </p>
+
+  <div className="flex flex-wrap gap-3 mt-6">
+    {[
+      "Code Reviews",
+      "Mentoring",
+      "Production Support",
+      "Release Management",
+      "Requirement Analysis",
+      "Agile Scrum"
+    ].map(skill => (
+      <span
+        key={skill}
+        className="px-4 py-2 bg-[#f8f4f1] rounded-full text-sm"
+      >
+        {skill}
+      </span>
+    ))}
+  </div>
+
+</div>
 
           </div>
 
@@ -1023,17 +1155,18 @@ function App() {
             Contact
           </p>
 
-          <h2 className="text-5xl md:text-6xl font-bold mt-4">
-           Open to New Opportunities
+          <h2 className="text-5xl md:text-4xl font-bold mt-4">
+            Open to Java Backend Engineer Opportunities
           </h2>
 
           <p className="mt-8 text-lg leading-9 text-gray-300 max-w-2xl mx-auto">
-            I'm a Java Backend Engineer with experience building
-            enterprise applications using Spring Boot, Microservices,
-            Kafka and AWS.
-            <br /><br />
-            If you'd like to discuss an opportunity, collaboration
-            or project, feel free to reach out.
+           I'm a Java Backend Engineer with experience building
+enterprise applications using Spring Boot, Microservices,
+Kafka, SQL Server, AWS, CI/CD, and production support.
+
+Interested in backend engineering roles focused on
+scalable distributed systems and enterprise application
+development.
           </p>
 
           {/* Main CTA */}
@@ -1070,7 +1203,7 @@ function App() {
             </a>
 
             <a
-              href="https://github.com/YOUR_GITHUB_USERNAME"
+              href="https://github.com/vittalreddy012"
               target="_blank"
               rel="noreferrer"
               className="text-gray-300 hover:text-white transition"
@@ -1159,7 +1292,7 @@ function App() {
               </a>
 
               <a
-                href="https://github.com/YOUR_GITHUB_USERNAME"
+                href="https://github.com/vittalreddy012"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-white transition"
