@@ -126,7 +126,7 @@ function App() {
 </nav>
       <section
         id="hero"
-        className="min-h-screen bg-gradient-to-br from-[#4b1f3a] via-[#6d2d4f] to-[#d97757] flex items-center px-6 pt-28 md:pt-0 text-white pb-10"
+        className="min-h-screen bg-gradient-to-br from-[#4b1f3a] via-[#6d2d4f] to-[#d97757] flex items-center px-6 pt-28 md:pt-25 text-white pb-10"
       >
         <div className="max-w-7xl mx-auto w-full">
 
