@@ -145,7 +145,7 @@ function App() {
               </h1>
 
               <h2 className="mt-6 text-2xl md:text-4xl font-semibold text-orange-100">
-                Java Backend Engineer
+                Java Backend Developer
               </h2>
 {/* 
               <p className="mt-8 text-lg md:text-xl leading-9 text-gray-200 max-w-2xl">
@@ -273,6 +273,7 @@ function App() {
                     "Spring Boot",
                     "Microservices",
                     "Kafka",
+                     "Rest APIs",
                     "AWS",
                     "SQL Server"
                   ].map((skill) => (
@@ -1156,11 +1157,11 @@ transition-all duration-300
           </p>
 
           <h2 className="text-5xl md:text-4xl font-bold mt-4">
-            Open to Java Backend Engineer Opportunities
+            Open to Java Backend Developer Opportunities
           </h2>
 
           <p className="mt-8 text-lg leading-9 text-gray-300 max-w-2xl mx-auto">
-           I'm a Java Backend Engineer with experience building
+           I'm a Java Backend Developer with experience building
 enterprise applications using Spring Boot, Microservices,
 Kafka, SQL Server, AWS, CI/CD, and production support.
 
